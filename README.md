@@ -68,7 +68,7 @@ calculadora-bolo-corrector/
 2. Entra en *Settings → Pages*.
 3. Elige la rama `main` y la carpeta `/ (root)`, y guarda.
 
-<!-- TODO: añadir aquí el enlace a la demo cuando GitHub Pages esté activo. -->
+[Visitar sitio web](https://manudev664.github.io/calculadora-bolo-corrector/)
 
 ## Contribuciones
 
