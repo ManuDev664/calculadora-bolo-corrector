@@ -1,0 +1,227 @@
+:root {
+  --bg: #f5f7f6;
+  --surface: #ffffff;
+  --ink: #12201e;
+  --muted: #566864;
+  --line: #dce4e1;
+  --accent: #0f766e;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3f2ef;
+  --warn-bg: #fff3dc;
+  --warn-ink: #6e4300;
+  --bad-bg: #fdeaea;
+  --bad-ink: #82191c;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+:root:not([data-theme="light"]) {
+  color-scheme: light
+}
+
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0d1514;
+    --surface: #152120;
+    --ink: #e8efed;
+    --muted: #9db0ab;
+    --line: #263634;
+    --accent: #2dd4bf;
+    --accent-ink: #04201c;
+    --accent-soft: #13302d;
+    --warn-bg: #392a0c;
+    --warn-ink: #ffd78f;
+    --bad-bg: #3b1515;
+    --bad-ink: #ffb9b9;
+  }
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px)
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100%;
+  -webkit-font-smoothing: antialiased
+}
+
+[v-cloak] {
+  display: none
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px
+}
+
+.lbl {
+  display: block;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: .25rem
+}
+
+.hint {
+  color: var(--muted);
+  font-size: .9rem;
+  margin-bottom: .5rem
+}
+
+.inp {
+  width: 100%;
+  font-size: 1.25rem;
+  font-weight: 600;
+  padding: .75rem 1rem;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  transition: border-color 150ms ease, box-shadow 150ms ease
+}
+
+.inp:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent)
+}
+
+.big {
+  font-size: 2rem;
+  padding: 1rem 1.1rem
+}
+
+.unit {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-weight: 500;
+  pointer-events: none
+}
+
+.seg {
+  display: flex;
+  gap: .25rem;
+  padding: .25rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px
+}
+
+.seg button {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 10px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: background-color 150ms ease, color 150ms ease, transform 120ms var(--ease)
+}
+
+.seg button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgb(0 0 0/.12)
+}
+
+.btn {
+  min-height: 44px;
+  padding: .5rem 1.1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  transition: transform 120ms var(--ease), background-color 150ms ease
+}
+
+.btn-main {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: transparent
+}
+
+.btn:active,
+.seg button:active {
+  transform: scale(.97)
+}
+
+@media (hover:hover) and (pointer:fine) {
+  .btn:hover {
+    background: var(--accent-soft)
+  }
+
+  .btn-main:hover {
+    background: var(--accent);
+    filter: brightness(1.08)
+  }
+
+  .seg button:hover {
+    color: var(--ink)
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px
+}
+
+.pop {
+  animation: pop 200ms var(--ease) both
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(.985)
+  }
+
+  to {
+    opacity: 1;
+    transform: none
+  }
+}
+
+.note {
+  border-radius: 14px;
+  padding: .8rem 1rem;
+  font-size: .95rem
+}
+
+.warn {
+  background: var(--warn-bg);
+  color: var(--warn-ink)
+}
+
+.bad {
+  background: var(--bad-bg);
+  color: var(--bad-ink)
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .pop {
+    animation: fade 150ms ease both
+  }
+
+  .btn:active,
+  .seg button:active {
+    transform: none
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0
+    }
+
+    to {
+      opacity: 1
+    }
+  }
+}
